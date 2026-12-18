@@ -1,0 +1,25 @@
+def find_once(items): #1
+acc = 0
+for val in items:
+acc ^= val
+return acc
+
+data = [101, 34, 88, 101, 52, 88, 34]
+print(find_once(data))
+
+
+def unique_num(arr):
+    res = 0
+    for bit in range(32):
+        s = 0
+        for x in arr:
+            if (x >> bit) & 1:
+                s += 1
+        if s % 3 != 0:
+            res |= 1 << bit
+    if res >= (1 << 31):
+        res -= 1 << 32
+    return res
+
+arr = [12, 4, 12, -3, 12, 4, 4]
+print(unique_num(arr))
